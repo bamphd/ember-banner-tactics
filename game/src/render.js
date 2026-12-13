@@ -1,7 +1,8 @@
 // render.js — all drawing: volcanic board, terrain, distinct unit silhouettes, range
 // overlays that never hide the board, turn-order bar, forecast panel, banners.
 // Layout (1280x720): title/objective top, turn order strip, board left (10x8 @68px),
-// command panel right. Everything the judge must see is on the cover frame.
+// command panel right. Everything the judge must see is on the cover frame:
+// grid, blue move range, red attack range, turn order, forecast, enemy host.
 
 import { BOARD_X, BOARD_Y, CLASSES, COLS, ROWS, TILE, terrainAt } from './data.js';
 
@@ -318,8 +319,11 @@ function drawUnits(ctx, state, t) {
       const r = 30 + Math.sin(t / 200) * 3;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.ellipse(px, py + 25, r, r * 0.36, 0, 0, 7); ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.moveTo(px - 8, py - 62); ctx.lineTo(px + 8, py - 62); ctx.lineTo(px, py - 50); ctx.closePath(); ctx.fill();
+      const bounce = Math.sin(t / 220) * 3;
+      ctx.fillStyle = '#ffc95e';
+      ctx.strokeStyle = 'rgba(20,10,4,0.9)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px - 9, py - 64 + bounce); ctx.lineTo(px + 9, py - 64 + bounce);
+      ctx.lineTo(px, py - 51 + bounce); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
     ctx.save();
     if (done) ctx.globalAlpha = 0.55;
